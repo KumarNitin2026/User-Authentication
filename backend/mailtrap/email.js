@@ -5,10 +5,8 @@ import {
 } from "./emailTemplates.js";
 import { mailtrapClient, sender } from "./mailtrap.config.js";
 
-const send = async (message) => mailtrapClient.send(message);
-
 export const sendVerificationEmail = async (email, verificationToken) => {
-  await send({
+  await mailtrapClient.send({
     from: sender,
     to: [{ email }],
     subject: "Verify your email",
@@ -18,16 +16,17 @@ export const sendVerificationEmail = async (email, verificationToken) => {
 };
 
 export const sendWelcomeEmail = async (email, name) => {
-  await send({
+  await mailtrapClient.send({
     from: sender,
     to: [{ email }],
-    template_uuid: process.env.MAILTRAP_WELCOME_TEMPLATE_UUID,
-    template_variables: { company_info_name: "Auth Company", name },
+    subject: "Welcome!",
+    html: `<h2>Welcome, ${String(name).replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}!</h2><p>Your email has been verified successfully.</p>`,
+    category: "Welcome",
   });
 };
 
 export const sendPasswordResetEmail = async (email, resetURL) => {
-  await send({
+  await mailtrapClient.send({
     from: sender,
     to: [{ email }],
     subject: "Reset your password",
@@ -37,7 +36,7 @@ export const sendPasswordResetEmail = async (email, resetURL) => {
 };
 
 export const sendResetSuccessEmail = async (email) => {
-  await send({
+  await mailtrapClient.send({
     from: sender,
     to: [{ email }],
     subject: "Password reset successful",
