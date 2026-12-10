@@ -1,16 +1,13 @@
 {
-  "name": "auth-tut",
+  "name": "user-authentication-api",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "main": "backend/index.js",
   "scripts": {
-    "dev": "nodemon backend/index.js",
-    "start": "NODE_ENV=production node backend/index.js"
+    "start": "node backend/index.js",
+    "dev": "nodemon backend/index.js"
   },
-  "keywords": [],
-  "author": "",
-  "type": "module",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cookie-parser": "^1.4.7",
